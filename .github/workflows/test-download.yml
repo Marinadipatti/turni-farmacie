@@ -196,3 +196,170 @@ jobs:
 
           print("\nTEST ESTRAZIONE COMPLETATO")
           PY
+      - name: Associazione farmacie alle date
+        run: |
+          python3 - <<'PY'
+          import re
+          import calendar
+          import json
+          from pathlib import Path
+          from datetime import date, datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          oggi = datetime.now(ZoneInfo("Europe/Rome")).date()
+          anno, mese = oggi.year, oggi.month
+
+          mesi = {
+              nome: i for i, nome in enumerate(
+                  "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(), 1
+              )
+          }
+
+          festivi = {
+              (1,1), (1,6), (4,25), (5,1), (6,2),
+              (8,15), (11,1), (12,8), (12,25), (12,26)
+          }
+
+          if anno >= 2026:
+              festivi.add((10,4))
+
+          a = anno % 19
+          b, c = divmod(anno, 100)
+          d, e = divmod(b, 4)
+          f = (b + 8) // 25
+          g = (b - f + 1) // 3
+          h = (19*a + b - d - g + 15) % 30
+          i, k = divmod(c, 4)
+          l = (32 + 2*e + 2*i - h - k) % 7
+          m = (a + 11*h + 22*l) // 451
+          n = h + l - 7*m + 114
+          pasquetta = date(anno, n//31, n%31+1) + timedelta(days=1)
+          festivi.add((pasquetta.month, pasquetta.day))
+
+          giorni = [
+              date(anno, mese, g)
+              for g in range(1, calendar.monthrange(anno, mese)[1]+1)
+          ]
+
+          giorni = [
+              g for g in giorni
+              if g.weekday() >= 5 or (g.month, g.day) in festivi
+          ]
+
+          risultato = {
+              g.isoformat(): {"patti": [], "entroterra": []}
+              for g in giorni
+          }
+
+          pattern_data = r"(\d{1,2})\s+(" + "|".join(mesi) + r")\b"
+
+          def leggi_data(d, m, riferimento):
+              candidati = [
+                  date(y, mesi[m.lower()], int(d))
+                  for y in range(riferimento.year-1, riferimento.year+2)
+              ]
+              return min(candidati, key=lambda x: abs(x-riferimento))
+
+          for zona in ["patti", "entroterra"]:
+              files = sorted(Path("ocr").glob(zona+"-*.txt"))
+
+              if not files:
+                  raise ValueError("Documenti mancanti: " + zona)
+
+              for file in files:
+                  testo = file.read_text(encoding="utf-8")
+                  testo = re.sub(r"\s+", " ", testo)
+
+                  blocchi = re.split(
+                      r"(?=\bSettimana da\b|\b(?:Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica)\s+\d{1,2}\s+\w+\s*\(Festivo)",
+                      testo,
+                      flags=re.IGNORECASE
+                  )
+
+                  for blocco in blocchi:
+                      if not re.match(
+                          r"^(Settimana da|Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica)",
+                          blocco, re.I
+                      ):
+                          continue
+
+                      intestazione = re.split(
+                          r"\bFarmacia\s+", blocco,
+                          maxsplit=1, flags=re.I
+                      )[0]
+
+                      date_trovate = re.findall(
+                          pattern_data, intestazione, re.I
+                      )
+
+                      speciale = "festivo" in intestazione.lower()
+
+                      if len(date_trovate) != (1 if speciale else 2):
+                          raise ValueError("Periodo non riconosciuto: " + intestazione)
+
+                      inizio = leggi_data(*date_trovate[0], oggi)
+                      fine = inizio if speciale else leggi_data(*date_trovate[1], inizio)
+
+                      if fine < inizio or (fine-inizio).days > 7:
+                          raise ValueError("Periodo anomalo: " + intestazione)
+
+                      orario = ""
+
+                      if speciale:
+                          ore = re.findall(r"\d{1,2}:\d{2}", intestazione)
+                          if len(ore) != 2:
+                              raise ValueError("Orario festivo non riconosciuto")
+                          orario = " - ".join(ore)
+
+                      farmacie = re.findall(
+                          r"\bFarmacia\s+(.+?)\s+Tel\.\s*([\d ]+)",
+                          blocco, re.I
+                      )
+
+                      if not farmacie:
+                          raise ValueError("Farmacia non riconosciuta: " + file.name)
+
+                      for descrizione, telefono in farmacie:
+                          nome = re.split(
+                              r"\s+Dott", descrizione,
+                              maxsplit=1, flags=re.I
+                          )[0].strip()
+
+                          record = {
+                              "farmacia": nome,
+                              "telefono_ocr": telefono.strip(),
+                              "orario_speciale": orario,
+                              "periodo_originale": intestazione.strip(),
+                              "documento": file.name,
+                              "verificato": False
+                          }
+
+                          for giorno in giorni:
+                              if inizio <= giorno <= fine:
+                                  cella = risultato[giorno.isoformat()][zona]
+                                  if record not in cella:
+                                      cella.append(record)
+
+          print("\nPROSPETTO MENSILE DI TEST")
+
+          for giorno, zone in risultato.items():
+              print("\nDATA:", giorno)
+
+              for zona, farmacie in zone.items():
+                  print(zona.upper())
+
+                  if not farmacie:
+                      print("  In attesa di pubblicazione")
+
+                  for farmacia in farmacie:
+                      print(" ", farmacia["farmacia"])
+                      if farmacia["orario_speciale"]:
+                          print("  Orario:", farmacia["orario_speciale"])
+
+          Path("turni-test.json").write_text(
+              json.dumps(risultato, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+
+          print("\nTEST ASSOCIAZIONE COMPLETATO")
+          PY
