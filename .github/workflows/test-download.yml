@@ -12,37 +12,83 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Verifica sito e PDF
+      - name: Ricerca automatica PDF
         run: |
-          BASE="http://www.ordinefarmacistimessina.it/newsite1"
-          ERRORI=0
+          python3 - <<'PY'
+          import urllib.request
+          from urllib.parse import urljoin, urlparse, unquote
+          from html.parser import HTMLParser
+          from pathlib import Path
 
-          for FILE in departments-all.html Patti-28nov-18dic.pdf EP-30nov-21dic.pdf
-          do
-            echo "--------------------------------"
-            echo "Verifica: $FILE"
+          URL = "http://www.ordinefarmacistimessina.it/newsite1/departments-all.html"
 
-            if curl -fL --connect-timeout 15 --max-time 45 \
-              -A "Mozilla/5.0" "$BASE/$FILE" -o "$FILE"
-            then
-              file "$FILE"
-              ls -lh "$FILE"
+          def scarica(url):
+              req = urllib.request.Request(
+                  url, headers={"User-Agent": "Mozilla/5.0"}
+              )
+              with urllib.request.urlopen(req, timeout=45) as r:
+                  return r.read()
 
-              if [[ "$FILE" == *.pdf ]]; then
-                if head -c 5 "$FILE" | grep -q '%PDF-'; then
-                  echo "PDF scaricato correttamente"
-                else
-                  echo "ERRORE: il file non e un PDF"
-                  ERRORI=1
-                fi
-              else
-                echo "Collegamenti PDF presenti:"
-                grep -iE 'href=.*\.pdf' "$FILE" || true
-              fi
-            else
-              echo "ERRORE DI DOWNLOAD"
-              ERRORI=1
-            fi
-          done
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
 
-          exit "$ERRORI"
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      href = dict(attrs).get("href")
+                      if href:
+                          self.links.append(href)
+
+          parser = Links()
+          parser.feed(scarica(URL).decode("utf-8", errors="replace"))
+
+          zone = {
+              "Patti": "patti-",
+              "Entroterra Pattese": "ep-"
+          }
+
+          errori = []
+
+          for zona, prefisso in zone.items():
+              trovati = set()
+
+              for link in parser.links:
+                  indirizzo = urljoin(URL, link)
+                  nome = unquote(urlparse(indirizzo).path.split("/")[-1])
+
+                  if nome.lower().startswith(prefisso) and nome.lower().endswith(".pdf"):
+                      trovati.add(indirizzo)
+
+              print("\n================================")
+              print("ZONA:", zona)
+
+              if len(trovati) != 1:
+                  print("ERRORE: collegamenti trovati:", len(trovati))
+                  for indirizzo in sorted(trovati):
+                      print(indirizzo)
+                  errori.append(zona)
+                  continue
+
+              indirizzo = next(iter(trovati))
+              print("PDF individuato:", indirizzo)
+
+              dati = scarica(indirizzo)
+
+              if not dati.startswith(b"%PDF-"):
+                  errori.append(zona)
+                  print("ERRORE: PDF non valido")
+                  continue
+
+              nome = "patti.pdf" if zona == "Patti" else "entroterra.pdf"
+              Path(nome).write_bytes(dati)
+
+              print("PDF scaricato correttamente")
+              print("Dimensione:", len(dati), "byte")
+              print("Salvato come:", nome)
+
+          if errori:
+              raise SystemExit("Verifica fallita: " + ", ".join(errori))
+
+          print("\nTEST COMPLETATO CON SUCCESSO")
+          PY
