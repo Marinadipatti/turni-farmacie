@@ -376,7 +376,7 @@ jobs:
                   testo = file.read_text(encoding="utf-8")
 
                   pattern = (
-                      r"^Farmacia[ \t]+(.+)\n"
+                      r"^Farmacia[ \t]+(?!IN[ \t]+SERVIZIO\b)(.+)\n"
                       r"([\s\S]*?)"
                       r"^Tel\.\s*([0-9 ]+)"
                   )
