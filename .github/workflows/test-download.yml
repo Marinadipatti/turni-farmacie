@@ -1,0 +1,48 @@
+name: Test download farmacie
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verifica sito e PDF
+        run: |
+          BASE="http://www.ordinefarmacistimessina.it/newsite1"
+          ERRORI=0
+
+          for FILE in departments-all.html Patti-28nov-18dic.pdf EP-30nov-21dic.pdf
+          do
+            echo "--------------------------------"
+            echo "Verifica: $FILE"
+
+            if curl -fL --connect-timeout 15 --max-time 45 \
+              -A "Mozilla/5.0" "$BASE/$FILE" -o "$FILE"
+            then
+              file "$FILE"
+              ls -lh "$FILE"
+
+              if [[ "$FILE" == *.pdf ]]; then
+                if head -c 5 "$FILE" | grep -q '%PDF-'; then
+                  echo "PDF scaricato correttamente"
+                else
+                  echo "ERRORE: il file non e un PDF"
+                  ERRORI=1
+                fi
+              else
+                echo "Collegamenti PDF presenti:"
+                grep -iE 'href=.*\.pdf' "$FILE" || true
+              fi
+            else
+              echo "ERRORE DI DOWNLOAD"
+              ERRORI=1
+            fi
+          done
+
+          exit "$ERRORI"
