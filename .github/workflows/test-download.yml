@@ -124,3 +124,75 @@ jobs:
           done
 
           echo "TEST OCR COMPLETATO"
+      - name: Estrazione turni mensili
+        run: |
+          python3 - <<'PY'
+          import re
+          import calendar
+          from pathlib import Path
+          from datetime import date, datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          oggi = datetime.now(ZoneInfo("Europe/Rome")).date()
+          anno = oggi.year
+          mese = oggi.month
+
+          mesi = {
+              nome: i for i, nome in enumerate(
+                  "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(), 1
+              )
+          }
+
+          festivi = {
+              (1, 1), (1, 6), (4, 25), (5, 1),
+              (6, 2), (8, 15), (11, 1),
+              (12, 8), (12, 25), (12, 26)
+          }
+
+          # Calcolo della Pasqua
+          a = anno % 19
+          b, c = divmod(anno, 100)
+          d, e = divmod(b, 4)
+          f = (b + 8) // 25
+          g = (b - f + 1) // 3
+          h = (19*a + b - d - g + 15) % 30
+          i, k = divmod(c, 4)
+          l = (32 + 2*e + 2*i - h - k) % 7
+          m = (a + 11*h + 22*l) // 451
+          n = h + l - 7*m + 114
+          pasqua = date(anno, n//31, n%31+1)
+          pasquetta = pasqua + timedelta(days=1)
+          festivi.add((pasquetta.month, pasquetta.day))
+
+          giorni = []
+
+          for g in range(1, calendar.monthrange(anno, mese)[1]+1):
+              giorno = date(anno, mese, g)
+              if giorno.weekday() >= 5 or (mese, g) in festivi:
+                  giorni.append(giorno)
+
+          print("CALENDARIO DEL MESE")
+          for giorno in giorni:
+              print(giorno.strftime("%d/%m/%Y"))
+
+          for zona in ["patti", "entroterra"]:
+              print("\n================================")
+              print("ZONA:", zona)
+
+              for file in sorted(Path("ocr").glob(zona+"-*.txt")):
+                  print("\nDOCUMENTO:", file.name)
+
+                  testo = file.read_text(encoding="utf-8")
+                  righe = testo.splitlines()
+
+                  for riga in righe:
+                      riga = riga.strip()
+
+                      if re.match(
+                          r"^(Settimana|Farmacia|Via|Piazza|Case|Tel\.|Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica|a Lunedì)",
+                          riga, re.IGNORECASE
+                      ):
+                          print(riga)
+
+          print("\nTEST ESTRAZIONE COMPLETATO")
+          PY
