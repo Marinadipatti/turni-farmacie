@@ -9,7 +9,7 @@ permissions:
 jobs:
   test-download:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Ricerca automatica PDF
@@ -90,5 +90,37 @@ jobs:
           if errori:
               raise SystemExit("Verifica fallita: " + ", ".join(errori))
 
-          print("\nTEST COMPLETATO CON SUCCESSO")
+          print("\nDOWNLOAD COMPLETATO CON SUCCESSO")
           PY
+
+      - name: Installazione OCR italiano
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ita poppler-utils
+          tesseract --version
+          tesseract --list-langs
+
+      - name: Riconoscimento testo PDF
+        run: |
+          mkdir -p ocr
+          for ZONA in patti entroterra
+          do
+            echo "================================"
+            echo "ZONA: $ZONA"
+            echo "================================"
+
+            pdftoppm -r 300 -png "$ZONA.pdf" "ocr/$ZONA"
+
+            for IMG in ocr/"$ZONA"-*.png
+            do
+              echo "--------------------------------"
+              echo "PAGINA: $IMG"
+              echo "--------------------------------"
+
+              tesseract "$IMG" "${IMG%.png}" -l ita --psm 6
+
+              cat "${IMG%.png}.txt"
+            done
+          done
+
+          echo "TEST OCR COMPLETATO"
