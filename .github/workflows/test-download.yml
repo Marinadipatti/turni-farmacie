@@ -398,3 +398,74 @@ jobs:
 
           print("\nTEST RECAPITI COMPLETATO")
           PY
+      - name: Integrazione recapiti nel prospetto
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          risultato = json.loads(
+              Path("turni-test.json").read_text(encoding="utf-8")
+          )
+
+          def normalizza(nome):
+              return re.sub(r"[^a-z0-9]", "", nome.lower())
+
+          for zona in ["patti", "entroterra"]:
+              recapiti = {}
+
+              for file in sorted(Path("ocr").glob(zona+"-*.txt")):
+                  testo = file.read_text(encoding="utf-8")
+
+                  pattern = (
+                      r"^Farmacia[ \t]+(?!IN[ \t]+SERVIZIO\b)(.+)\n"
+                      r"([\s\S]*?)"
+                      r"^Tel\.\s*([0-9 ]+)"
+                  )
+
+                  for nome, dettagli, telefono in re.findall(
+                      pattern, testo, re.MULTILINE | re.IGNORECASE
+                  ):
+                      nome = re.split(r"\s+Dott", nome)[0].strip()
+
+                      indirizzo = re.search(
+                          r"^(?:Via|Piazza|Case|Contrada|Corso|Viale|Largo|C\.da)\s+.+",
+                          dettagli, re.MULTILINE | re.IGNORECASE
+                      )
+
+                      recapiti[normalizza(nome)] = {
+                          "indirizzo": indirizzo.group(0).strip()
+                          if indirizzo else "DA VERIFICARE",
+                          "telefono": telefono.strip()
+                      }
+
+              for giorno, zone in risultato.items():
+                  for farmacia in zone.get(zona, []):
+                      chiave = normalizza(farmacia["farmacia"])
+                      farmacia.update(recapiti.get(chiave, {
+                          "indirizzo": "DA VERIFICARE",
+                          "telefono": "DA VERIFICARE"
+                      }))
+
+          for giorno, zone in risultato.items():
+              print("\nDATA:", giorno)
+
+              for zona, farmacie in zone.items():
+                  print(zona.upper())
+
+                  if not farmacie:
+                      print("In attesa di pubblicazione")
+
+                  for farmacia in farmacie:
+                      print("Farmacia:", farmacia["farmacia"])
+                      print("Indirizzo:", farmacia["indirizzo"])
+                      print("Telefono:", farmacia["telefono"])
+
+          Path("turni-completi.json").write_text(
+              json.dumps(risultato, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+
+          print("\nTEST INTEGRAZIONE COMPLETATO")
+          PY
