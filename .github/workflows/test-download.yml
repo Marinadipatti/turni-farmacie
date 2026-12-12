@@ -363,3 +363,38 @@ jobs:
 
           print("\nTEST ASSOCIAZIONE COMPLETATO")
           PY
+      - name: Estrazione indirizzi e telefoni
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          for zona in ["patti", "entroterra"]:
+              print("\nZONA:", zona)
+
+              for file in sorted(Path("ocr").glob(zona+"-*.txt")):
+                  testo = file.read_text(encoding="utf-8")
+
+                  pattern = (
+                      r"^Farmacia[ \t]+(.+)\n"
+                      r"([\s\S]*?)"
+                      r"^Tel\.\s*([0-9 ]+)"
+                  )
+
+                  for nome, dettagli, telefono in re.findall(
+                      pattern, testo, re.MULTILINE | re.IGNORECASE
+                  ):
+                      nome = re.split(r"\s+Dott", nome)[0].strip()
+
+                      indirizzo = re.search(
+                          r"^(?:Via|Piazza|Case|Contrada|Corso|Viale|Largo|C\.da)\s+.+",
+                          dettagli, re.MULTILINE | re.IGNORECASE
+                      )
+
+                      print("\nFarmacia:", nome)
+                      print("Indirizzo:", indirizzo.group(0).strip()
+                            if indirizzo else "DA VERIFICARE")
+                      print("Telefono:", telefono.strip())
+
+          print("\nTEST RECAPITI COMPLETATO")
+          PY
