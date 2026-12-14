@@ -2,9 +2,15 @@ name: Test download farmacie
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * *"
+
+concurrency:
+  group: turni-farmacie
+  cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test-download:
@@ -12,6 +18,15 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - name: Recupero archivio precedente
+        uses: actions/checkout@v4
+
+      - name: Copia archivio precedente
+        run: |
+          if [ -f turni-completi.json ]; then
+            cp turni-completi.json "$RUNNER_TEMP/turni-precedenti.json"
+          fi
+
       - name: Ricerca automatica PDF
         run: |
           python3 - <<'PY'
@@ -469,3 +484,34 @@ jobs:
 
           print("\nTEST INTEGRAZIONE COMPLETATO")
           PY
+
+      - name: Unione con archivio precedente
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          file = Path("turni-completi.json")
+          precedente = Path(os.environ["RUNNER_TEMP"]) / "turni-precedenti.json"
+          nuovi = json.loads(file.read_text(encoding="utf-8"))
+          archivio = json.loads(precedente.read_text(encoding="utf-8")) if precedente.exists() else {}
+          for giorno, zone in nuovi.items():
+              cella = archivio.setdefault(giorno, {"patti": [], "entroterra": []})
+              for zona, farmacie in zone.items():
+                  if farmacie:
+                      cella[zona] = farmacie
+          file.write_text(json.dumps(archivio, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+
+      - name: Salvataggio archivio su GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add turni-completi.json
+          if git diff --cached --quiet; then
+            echo "Nessuna variazione"
+          else
+            git commit -m "Aggiornamento archivio turni farmacie"
+            git push
+          fi
