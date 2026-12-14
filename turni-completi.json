@@ -1,0 +1,204 @@
+{
+  "2026-12-05": {
+    "entroterra": [
+      {
+        "documento": "entroterra-1.txt",
+        "farmacia": "BLANCO",
+        "indirizzo": "Piazza Catena, 8 — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 30 Novembre (ore 9:00) a Lunedì 7 Dicembre (ore 9:00)",
+        "telefono": "0941 32429",
+        "telefono_ocr": "0941 32429",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-1.txt",
+        "farmacia": "GIORGIANNI",
+        "indirizzo": "Case Nuove Russo-Paesana km 74,50,- 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 30 Novembre (ore 9:00) a Lunedì 7 Dicembre (ore 9:00)",
+        "telefono": "0941 317711",
+        "telefono_ocr": "0941 317711",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "PARATORE-MARTINO",
+        "indirizzo": "Via Trieste, 28/D — 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 5 Dicembre a Venerdì 11 Dicembre",
+        "telefono": "0941 21118",
+        "telefono_ocr": "0941 21118",
+        "verificato": false
+      }
+    ]
+  },
+  "2026-12-06": {
+    "entroterra": [
+      {
+        "documento": "entroterra-1.txt",
+        "farmacia": "BLANCO",
+        "indirizzo": "Piazza Catena, 8 — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 30 Novembre (ore 9:00) a Lunedì 7 Dicembre (ore 9:00)",
+        "telefono": "0941 32429",
+        "telefono_ocr": "0941 32429",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-1.txt",
+        "farmacia": "GIORGIANNI",
+        "indirizzo": "Case Nuove Russo-Paesana km 74,50,- 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 30 Novembre (ore 9:00) a Lunedì 7 Dicembre (ore 9:00)",
+        "telefono": "0941 317711",
+        "telefono_ocr": "0941 317711",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "PARATORE-MARTINO",
+        "indirizzo": "Via Trieste, 28/D — 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 5 Dicembre a Venerdì 11 Dicembre",
+        "telefono": "0941 21118",
+        "telefono_ocr": "0941 21118",
+        "verificato": false
+      }
+    ]
+  },
+  "2026-12-08": {
+    "entroterra": [
+      {
+        "documento": "entroterra-2.txt",
+        "farmacia": "MARTINEZ S.n.c.",
+        "indirizzo": "Via Libera Russia, 1 C.da Colla Maffone — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 7 Dicembre (ore 9:00) a Lunedì 14 Dicembre (ore 9:00)",
+        "telefono": "0941 368451",
+        "telefono_ocr": "0941 368451",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-2.txt",
+        "farmacia": "BLANCO",
+        "indirizzo": "Piazza Catena, 8 — 98064 LIBRIZZI",
+        "orario_speciale": "9:00 - 21:00",
+        "periodo_originale": "Martedì 8 Dicembre (Festivo Immacolata) dalle 9:00 alle 21:00",
+        "telefono": "0941 32429",
+        "telefono_ocr": "0941 32429",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "PARATORE-MARTINO",
+        "indirizzo": "Via Trieste, 28/D — 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 5 Dicembre a Venerdì 11 Dicembre",
+        "telefono": "0941 21118",
+        "telefono_ocr": "0941 21118",
+        "verificato": false
+      }
+    ]
+  },
+  "2026-12-12": {
+    "entroterra": [
+      {
+        "documento": "entroterra-2.txt",
+        "farmacia": "MARTINEZ S.n.c.",
+        "indirizzo": "Via Libera Russia, 1 C.da Colla Maffone — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 7 Dicembre (ore 9:00) a Lunedì 14 Dicembre (ore 9:00)",
+        "telefono": "0941 368451",
+        "telefono_ocr": "0941 368451",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-2.txt",
+        "farmacia": "TRIPODO",
+        "indirizzo": "Via Filippo Zuccarello, 26 — 98060 PATTI MARINA",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 12 Dicembre a Venerdì 18 Dicembre",
+        "telefono": "0941 361020",
+        "telefono_ocr": "0941 361020",
+        "verificato": false
+      }
+    ]
+  },
+  "2026-12-13": {
+    "entroterra": [
+      {
+        "documento": "entroterra-2.txt",
+        "farmacia": "MARTINEZ S.n.c.",
+        "indirizzo": "Via Libera Russia, 1 C.da Colla Maffone — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 7 Dicembre (ore 9:00) a Lunedì 14 Dicembre (ore 9:00)",
+        "telefono": "0941 368451",
+        "telefono_ocr": "0941 368451",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-2.txt",
+        "farmacia": "TRIPODO",
+        "indirizzo": "Via Filippo Zuccarello, 26 — 98060 PATTI MARINA",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 12 Dicembre a Venerdì 18 Dicembre",
+        "telefono": "0941 361020",
+        "telefono_ocr": "0941 361020",
+        "verificato": false
+      }
+    ]
+  },
+  "2026-12-19": {
+    "entroterra": [
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "SETTETROMBE s.n.c.",
+        "indirizzo": "Via Due Giugno, 10 — 98068 SAN PIERO PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 14 Dicembre {ore 9:00) a Lunedì 21 Dicembre (ore 9:00)",
+        "telefono": "0941 334464",
+        "telefono_ocr": "0941 334464",
+        "verificato": false
+      }
+    ],
+    "patti": []
+  },
+  "2026-12-20": {
+    "entroterra": [
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "SETTETROMBE s.n.c.",
+        "indirizzo": "Via Due Giugno, 10 — 98068 SAN PIERO PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 14 Dicembre {ore 9:00) a Lunedì 21 Dicembre (ore 9:00)",
+        "telefono": "0941 334464",
+        "telefono_ocr": "0941 334464",
+        "verificato": false
+      }
+    ],
+    "patti": []
+  },
+  "2026-12-25": {
+    "entroterra": [],
+    "patti": []
+  },
+  "2026-12-26": {
+    "entroterra": [],
+    "patti": []
+  },
+  "2026-12-27": {
+    "entroterra": [],
+    "patti": []
+  }
+}
