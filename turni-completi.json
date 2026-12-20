@@ -172,7 +172,18 @@
         "verificato": false
       }
     ],
-    "patti": []
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "GUGLIOTTA",
+        "indirizzo": "Via XX Settembre, 46 — 98060 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 19 Dicembre a Venerdì 25 Dicembre",
+        "telefono": "0941 21127",
+        "telefono_ocr": "0941 21127",
+        "verificato": false
+      }
+    ]
   },
   "2026-12-20": {
     "entroterra": [
@@ -187,18 +198,62 @@
         "verificato": false
       }
     ],
-    "patti": []
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "GUGLIOTTA",
+        "indirizzo": "Via XX Settembre, 46 — 98060 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 19 Dicembre a Venerdì 25 Dicembre",
+        "telefono": "0941 21127",
+        "telefono_ocr": "0941 21127",
+        "verificato": false
+      }
+    ]
   },
   "2026-12-25": {
     "entroterra": [],
-    "patti": []
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "GUGLIOTTA",
+        "indirizzo": "Via XX Settembre, 46 — 98060 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 19 Dicembre a Venerdì 25 Dicembre",
+        "telefono": "0941 21127",
+        "telefono_ocr": "0941 21127",
+        "verificato": false
+      }
+    ]
   },
   "2026-12-26": {
     "entroterra": [],
-    "patti": []
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "PARATORE-MARTINO",
+        "indirizzo": "Via Trieste, 28/D — 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 26 Dicembre a Venerdì 1 Gennaio 2027",
+        "telefono": "0941 21118",
+        "telefono_ocr": "0941 21118",
+        "verificato": false
+      }
+    ]
   },
   "2026-12-27": {
     "entroterra": [],
-    "patti": []
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "PARATORE-MARTINO",
+        "indirizzo": "Via Trieste, 28/D — 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 26 Dicembre a Venerdì 1 Gennaio 2027",
+        "telefono": "0941 21118",
+        "telefono_ocr": "0941 21118",
+        "verificato": false
+      }
+    ]
   }
 }
