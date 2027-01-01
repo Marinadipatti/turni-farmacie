@@ -262,20 +262,10 @@
         "documento": "entroterra-3.txt",
         "farmacia": "MARTINEZ S.n.c.",
         "indirizzo": "Via Libera Russia, 1 C.da Colla Maffone — 98064 LIBRIZZI",
-        "orario_speciale": "",
+        "orario_speciale": "9:00 - 21:00",
         "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
         "telefono": "0941 368451",
         "telefono_ocr": "0941 368451",
-        "verificato": false
-      },
-      {
-        "documento": "entroterra-3.txt",
-        "farmacia": "è di turno Venerdì 1 Gennaio (Capodanno) dalle 9:00 alle 21:00 da Lunedì 4 Gennaio a Martedì 5 Gennaio Farmacia SETTETROMBE s.n.c.",
-        "indirizzo": "DA VERIFICARE",
-        "orario_speciale": "",
-        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
-        "telefono": "DA VERIFICARE",
-        "telefono_ocr": "0941 334464",
         "verificato": false
       }
     ],
@@ -303,16 +293,6 @@
         "telefono": "0941 368451",
         "telefono_ocr": "0941 368451",
         "verificato": false
-      },
-      {
-        "documento": "entroterra-3.txt",
-        "farmacia": "è di turno Venerdì 1 Gennaio (Capodanno) dalle 9:00 alle 21:00 da Lunedì 4 Gennaio a Martedì 5 Gennaio Farmacia SETTETROMBE s.n.c.",
-        "indirizzo": "DA VERIFICARE",
-        "orario_speciale": "",
-        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
-        "telefono": "DA VERIFICARE",
-        "telefono_ocr": "0941 334464",
-        "verificato": false
       }
     ],
     "patti": [
@@ -339,16 +319,6 @@
         "telefono": "0941 368451",
         "telefono_ocr": "0941 368451",
         "verificato": false
-      },
-      {
-        "documento": "entroterra-3.txt",
-        "farmacia": "è di turno Venerdì 1 Gennaio (Capodanno) dalle 9:00 alle 21:00 da Lunedì 4 Gennaio a Martedì 5 Gennaio Farmacia SETTETROMBE s.n.c.",
-        "indirizzo": "DA VERIFICARE",
-        "orario_speciale": "",
-        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
-        "telefono": "DA VERIFICARE",
-        "telefono_ocr": "0941 334464",
-        "verificato": false
       }
     ],
     "patti": [
@@ -365,7 +335,18 @@
     ]
   },
   "2027-01-06": {
-    "entroterra": [],
+    "entroterra": [
+      {
+        "documento": "entroterra-4.txt",
+        "farmacia": "TRIFILO",
+        "indirizzo": "Via Nuova, 4 —- 98060 MONTAGNAREALE",
+        "orario_speciale": "9:00 - 21:00",
+        "periodo_originale": "Mercoledì 6 Gennaio (Epifania) dalle 9:00 alle 21:00",
+        "telefono": "0941 315481",
+        "telefono_ocr": "0941 315481",
+        "verificato": false
+      }
+    ],
     "patti": [
       {
         "documento": "patti-2.txt",
@@ -380,7 +361,18 @@
     ]
   },
   "2027-01-09": {
-    "entroterra": [],
+    "entroterra": [
+      {
+        "documento": "entroterra-4.txt",
+        "farmacia": "SETTETROMBE s.n.c.",
+        "indirizzo": "Via Due Giugno, 10 — 98068 SAN PIERO PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Da Giovedì 7 Gennaio (ore 9:00) a Lunedì 11 Gennaio (ore 9:00)",
+        "telefono": "0941 334464",
+        "telefono_ocr": "0941 334464",
+        "verificato": false
+      }
+    ],
     "patti": [
       {
         "documento": "patti-2.txt",
@@ -395,7 +387,18 @@
     ]
   },
   "2027-01-10": {
-    "entroterra": [],
+    "entroterra": [
+      {
+        "documento": "entroterra-4.txt",
+        "farmacia": "SETTETROMBE s.n.c.",
+        "indirizzo": "Via Due Giugno, 10 — 98068 SAN PIERO PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Da Giovedì 7 Gennaio (ore 9:00) a Lunedì 11 Gennaio (ore 9:00)",
+        "telefono": "0941 334464",
+        "telefono_ocr": "0941 334464",
+        "verificato": false
+      }
+    ],
     "patti": [
       {
         "documento": "patti-2.txt",
