@@ -255,5 +255,224 @@
         "verificato": false
       }
     ]
+  },
+  "2027-01-01": {
+    "entroterra": [
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "MARTINEZ S.n.c.",
+        "indirizzo": "Via Libera Russia, 1 C.da Colla Maffone — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
+        "telefono": "0941 368451",
+        "telefono_ocr": "0941 368451",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "è di turno Venerdì 1 Gennaio (Capodanno) dalle 9:00 alle 21:00 da Lunedì 4 Gennaio a Martedì 5 Gennaio Farmacia SETTETROMBE s.n.c.",
+        "indirizzo": "DA VERIFICARE",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
+        "telefono": "DA VERIFICARE",
+        "telefono_ocr": "0941 334464",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-1.txt",
+        "farmacia": "PARATORE-MARTINO",
+        "indirizzo": "Via Trieste, 28/D — 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 26 Dicembre a Venerdì 1 Gennaio 2027",
+        "telefono": "0941 21118",
+        "telefono_ocr": "0941 21118",
+        "verificato": false
+      }
+    ]
+  },
+  "2027-01-02": {
+    "entroterra": [
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "MARTINEZ S.n.c.",
+        "indirizzo": "Via Libera Russia, 1 C.da Colla Maffone — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
+        "telefono": "0941 368451",
+        "telefono_ocr": "0941 368451",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "è di turno Venerdì 1 Gennaio (Capodanno) dalle 9:00 alle 21:00 da Lunedì 4 Gennaio a Martedì 5 Gennaio Farmacia SETTETROMBE s.n.c.",
+        "indirizzo": "DA VERIFICARE",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
+        "telefono": "DA VERIFICARE",
+        "telefono_ocr": "0941 334464",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-2.txt",
+        "farmacia": "TRIPODO",
+        "indirizzo": "Via Filippo Zuccarello, 26 — 98060 PATTI MARINA",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 2 Gennaio a Venerdì 8 Gennaio",
+        "telefono": "0941 361020",
+        "telefono_ocr": "0941 361020",
+        "verificato": false
+      }
+    ]
+  },
+  "2027-01-03": {
+    "entroterra": [
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "MARTINEZ S.n.c.",
+        "indirizzo": "Via Libera Russia, 1 C.da Colla Maffone — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
+        "telefono": "0941 368451",
+        "telefono_ocr": "0941 368451",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-3.txt",
+        "farmacia": "è di turno Venerdì 1 Gennaio (Capodanno) dalle 9:00 alle 21:00 da Lunedì 4 Gennaio a Martedì 5 Gennaio Farmacia SETTETROMBE s.n.c.",
+        "indirizzo": "DA VERIFICARE",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 28 Dicembre (ore 9:00) a Lunedì 4 Gennaio (ore 9:00)",
+        "telefono": "DA VERIFICARE",
+        "telefono_ocr": "0941 334464",
+        "verificato": false
+      }
+    ],
+    "patti": [
+      {
+        "documento": "patti-2.txt",
+        "farmacia": "TRIPODO",
+        "indirizzo": "Via Filippo Zuccarello, 26 — 98060 PATTI MARINA",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 2 Gennaio a Venerdì 8 Gennaio",
+        "telefono": "0941 361020",
+        "telefono_ocr": "0941 361020",
+        "verificato": false
+      }
+    ]
+  },
+  "2027-01-06": {
+    "entroterra": [],
+    "patti": [
+      {
+        "documento": "patti-2.txt",
+        "farmacia": "TRIPODO",
+        "indirizzo": "Via Filippo Zuccarello, 26 — 98060 PATTI MARINA",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 2 Gennaio a Venerdì 8 Gennaio",
+        "telefono": "0941 361020",
+        "telefono_ocr": "0941 361020",
+        "verificato": false
+      }
+    ]
+  },
+  "2027-01-09": {
+    "entroterra": [],
+    "patti": [
+      {
+        "documento": "patti-2.txt",
+        "farmacia": "GUGLIOTTA",
+        "indirizzo": "Via XX Settembre, 46 — 98060 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 9 Gennaio a Venerdì 15 Gennaio",
+        "telefono": "0941 21127",
+        "telefono_ocr": "0941 21127",
+        "verificato": false
+      }
+    ]
+  },
+  "2027-01-10": {
+    "entroterra": [],
+    "patti": [
+      {
+        "documento": "patti-2.txt",
+        "farmacia": "GUGLIOTTA",
+        "indirizzo": "Via XX Settembre, 46 — 98060 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Sabato 9 Gennaio a Venerdì 15 Gennaio",
+        "telefono": "0941 21127",
+        "telefono_ocr": "0941 21127",
+        "verificato": false
+      }
+    ]
+  },
+  "2027-01-16": {
+    "entroterra": [
+      {
+        "documento": "entroterra-5.txt",
+        "farmacia": "BLANCO",
+        "indirizzo": "Piazza Catena, 8 — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 11 Gennaio (ore 9:00) a Lunedì 18 Gennaio (ore 9:00)",
+        "telefono": "0941 32429",
+        "telefono_ocr": "0941 32429",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-5.txt",
+        "farmacia": "GIORGIANNI",
+        "indirizzo": "Case Nuove Russo-Paesana km 74,50,- 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 11 Gennaio (ore 9:00) a Lunedì 18 Gennaio (ore 9:00)",
+        "telefono": "0941 317711",
+        "telefono_ocr": "0941 317711",
+        "verificato": false
+      }
+    ],
+    "patti": []
+  },
+  "2027-01-17": {
+    "entroterra": [
+      {
+        "documento": "entroterra-5.txt",
+        "farmacia": "BLANCO",
+        "indirizzo": "Piazza Catena, 8 — 98064 LIBRIZZI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 11 Gennaio (ore 9:00) a Lunedì 18 Gennaio (ore 9:00)",
+        "telefono": "0941 32429",
+        "telefono_ocr": "0941 32429",
+        "verificato": false
+      },
+      {
+        "documento": "entroterra-5.txt",
+        "farmacia": "GIORGIANNI",
+        "indirizzo": "Case Nuove Russo-Paesana km 74,50,- 98066 PATTI",
+        "orario_speciale": "",
+        "periodo_originale": "Settimana da Lunedì 11 Gennaio (ore 9:00) a Lunedì 18 Gennaio (ore 9:00)",
+        "telefono": "0941 317711",
+        "telefono_ocr": "0941 317711",
+        "verificato": false
+      }
+    ],
+    "patti": []
+  },
+  "2027-01-23": {
+    "entroterra": [],
+    "patti": []
+  },
+  "2027-01-24": {
+    "entroterra": [],
+    "patti": []
+  },
+  "2027-01-30": {
+    "entroterra": [],
+    "patti": []
+  },
+  "2027-01-31": {
+    "entroterra": [],
+    "patti": []
   }
 }
